@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مطعم الأصالة | أكل مصري أصيل</title>
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#16110c;color:#f5ede0;direction:rtl}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:50;background:rgba(22,17,12,.95);backdrop-filter:blur(8px);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3a2e1f}
+.logo{font-size:22px;font-weight:800;color:#e8b64c}
+.wa-top{background:#25D366;color:#08210f;font-weight:700;padding:9px 18px;border-radius:25px;font-size:14px}
+.hero{position:relative;padding:90px 20px 70px;text-align:center;background:linear-gradient(rgba(22,17,12,.72),rgba(22,17,12,.94)),url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=70') center/cover}
+.hero h1{font-size:44px;color:#e8b64c;margin-bottom:12px}
+.hero p{font-size:18px;color:#d9cbb5;max-width:520px;margin:0 auto 26px}
+.btn{display:inline-block;background:#e8b64c;color:#16110c;font-weight:800;padding:13px 34px;border-radius:30px;font-size:16px}
+section{padding:56px 20px;max-width:1000px;margin:0 auto}
+h2.sec{font-size:28px;color:#e8b64c;text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:#a89880;margin-bottom:30px;font-size:15px}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.tab{background:#241c12;border:1px solid #3a2e1f;color:#d9cbb5;padding:9px 22px;border-radius:25px;cursor:pointer;font-size:15px;font-family:inherit}
+.tab.on{background:#e8b64c;color:#16110c;font-weight:700;border-color:#e8b64c}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.dish{background:#241c12;border:1px solid #3a2e1f;border-radius:14px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dish h3{font-size:17px;margin-bottom:4px}
+.dish p{font-size:13px;color:#a89880}
+.price{color:#e8b64c;font-weight:800;font-size:17px;white-space:nowrap}
+.add{background:#e8b64c;color:#16110c;border:none;border-radius:50%;width:32px;height:32px;font-size:19px;font-weight:800;cursor:pointer;flex-shrink:0}
+.about{background:#1d1610;border-radius:16px;padding:28px;font-size:16px;line-height:1.9;color:#d9cbb5}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:#241c12;border:1px solid #3a2e1f;border-radius:14px;padding:20px;text-align:center}
+.card h3{color:#e8b64c;margin-bottom:8px;font-size:17px}
+.card p{color:#d9cbb5;font-size:15px;line-height:1.8}
+footer{text-align:center;padding:30px 20px;color:#8a7a60;font-size:13px;border-top:1px solid #3a2e1f}
+.cart{position:fixed;bottom:16px;left:16px;right:16px;z-index:60;background:#25D366;color:#08210f;border-radius:14px;padding:14px 20px;display:none;justify-content:space-between;align-items:center;font-weight:800;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.cart.show{display:flex}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">مطعم الأصالة</div>
+  <a class="wa-top" href="https://wa.me/201223352462?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8">اطلب واتساب</a>
+</header>
+
+<div class="hero">
+  <h1>أكل مصري أصيل</h1>
+  <p>مشويات ومحاشي وفطار بلدي، محضّر طازة كل يوم. اطلب دلوقتي وهيوصلك لحد البيت.</p>
+  <a class="btn" href="#menu">شوف المنيو</a>
+</div>
+
+<section id="menu">
+  <h2 class="sec">المنيو</h2>
+  <p class="sub">اختار اللي يعجبك واضغط +، وبعدين ابعت طلبك واتساب</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section>
+  <h2 class="sec">عن المطعم</h2>
+  <p class="sub"></p>
+  <div class="about">من ٢٠١٠ واحنا بنقدم أكل بيتي مصري بمكونات طازة كل يوم. اللحمة بتتقطع عندنا، والخضار من السوق الصبح. عندنا مشويات على الفحم، محاشي على أصولها، وفطار بلدي كامل. توصيل لكل المنطقة خلال ٤٥ دقيقة.</div>
+</section>
+
+<section>
+  <h2 class="sec">مواعيدنا ومكاننا</h2>
+  <p class="sub"></p>
+  <div class="info">
+    <div class="card"><h3>المواعيد</h3><p>يوميًا من ٩ صباحًا<br>لـ ٢ بعد منتصف الليل</p></div>
+    <div class="card"><h3>العنوان</h3><p>١٥ شارع الجمهورية<br>المنيا</p></div>
+    <div class="card"><h3>للطلب</h3><p>واتساب أو تليفون<br>01223352462</p></div>
+  </div>
+</section>
+
+<footer>مطعم الأصالة © ٢٠٢٦ — موقع تجريبي، الاسم والألوان والمنيو بيتغيروا حسب طلب العميل</footer>
+
+<div class="cart" id="cart">
+  <span id="cartTxt"></span>
+  <a id="cartGo" href="#" style="color:#08210f;text-decoration:underline">ابعت الطلب واتساب</a>
+</div>
+
+<script>
+const MENU={
+"المشويات":[["كفتة بلدي","علبة نص كيلو مع عيش وسلطة",180],["فرخة مشوية كاملة","مع أرز وسلطة وعيش",220],["شيش طاووق","علبة مع أرز وطبق تومية",170],["ريش ضاني","ربع كيلو مع أرز",320]],
+"المحاشي":[["محشي مشكل","ورق عنب وكرنب وكوسة وباذنجان",95],["ملوخية بالفراخ","مع أرز أبيض",110],["ممبار","علبة نص كيلو",85],["حمام محشي","الزوج مع أرز",190]],
+"الفطار":[["فول بالزيت الحار","مع عيش بلدي وسلطة",35],["طعمية بلدي","٦ قطع مع طحينة وعيش",30],["فطار كامل","فول وطعمية وبيض وجبنة وعيش",75],["جبنة قديمة بالطماطم","مع عيش بلدي",40]],
+"المشروبات":[["عصير قصب","كوباية كبيرة",20],["عرقسوس","كوباية مثلجة",15],["شاي بالنعناع","",10],["قهوة تركي","",18]]};
+const tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),cart={};
+Object.keys(MENU).forEach((k,i)=>{const b=document.createElement('button');b.className='tab'+(i?'':' on');b.textContent=k;b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');render(k)};tabs.appendChild(b)});
+function render(k){grid.innerHTML='';MENU[k].forEach(([n,d,p])=>{const el=document.createElement('div');el.className='dish';el.innerHTML='<div><h3>'+n+'</h3><p>'+(d||'')+'</p></div><div style="display:flex;align-items:center;gap:8px"><span class="price">'+p+' ج</span><button class="add" onclick="add(\''+n.replace(/'/g,"\\'")+'\','+p+')">+</button></div>';grid.appendChild(el)})}
+function add(n,p){cart[n]=cart[n]||{p:0,c:0};cart[n].p=p;cart[n].c++;upd()}
+function upd(){const ks=Object.keys(cart);const bar=document.getElementById('cart');if(!ks.length){bar.classList.remove('show');return}
+let total=0,parts=[];ks.forEach(k=>{total+=cart[k].p*cart[k].c;parts.push(cart[k].c+'x '+k)});
+document.getElementById('cartTxt').textContent=ks.length+' صنف — '+total+' ج';
+document.getElementById('cartGo').href='https://wa.me/201223352462?text='+encodeURIComponent('السلام عليكم، عايز أطلب:\n'+parts.join('\n')+'\nالإجمالي: '+total+' ج');
+bar.classList.add('show')}
+render('المشويات');
+</script>
+</body>
+</html>
