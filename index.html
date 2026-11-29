@@ -86,6 +86,7 @@ body.has-cart .fab{bottom:88px}
 .top{position:fixed;bottom:16px;right:16px;z-index:55;width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--gold);font-size:20px;display:none;align-items:center;justify-content:center;cursor:pointer}
 .top.show{display:flex}
 @media(max-width:640px){.hero h1{font-size:34px}}
+.demofoot{text-align:center;padding:18px 12px;font-size:14px;opacity:.85;border-top:1px solid rgba(128,128,128,.35);margin-top:24px}.demofoot a{color:inherit;font-weight:700}
 </style>
 </head>
 <body>
@@ -171,6 +172,26 @@ const IMG={
 "عرقسوس":"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=200&q=60",
 "شاي بالنعناع":"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=200&q=60",
 "قهوة تركي":"https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=200&q=60"};
+// server menu + orders: prices live on the server, the page never sets them
+const API='https://wspcdmreegxsmnjpjjbs.supabase.co/rest/v1',KEY='sb_publishable_e9ffyUrouvY9OHZZUNjhZw_X_ppZbTa';
+let WA='201223352462';
+const H={apikey:KEY,Authorization:'Bearer '+KEY};
+fetch(API+'/settings?site=eq.restaurant&select=key,value',{headers:H}).then(r=>r.json()).then(rs=>{rs.forEach(x=>{if(x.key=='wa'&&x.value)WA=x.value})}).catch(()=>{});
+fetch(API+'/menu_items?site=eq.restaurant&active=is.true&select=category,name,description,price,sort&order=sort',{headers:H}).then(r=>r.json()).then(rs=>{
+if(!Array.isArray(rs)||!rs.length)return;
+Object.keys(MENU).forEach(k=>delete MENU[k]);
+rs.forEach(x=>{(MENU[x.category]=MENU[x.category]||[]).push([x.name,x.description,x.price])});
+Object.keys(cart).forEach(k=>delete cart[k]);upd();
+const cur=document.querySelector('.tab.on');render(cur?cur.textContent:Object.keys(MENU)[0]);
+}).catch(()=>{});
+function placeOrder(parts){
+const items=Object.keys(cart).map(k=>({name:k,qty:cart[k].c}));
+fetch(API+'/rpc/place_order',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_site:'restaurant',p_items:items,p_meta:{}})})
+.then(r=>r.json()).then(d=>{
+if(d&&d.ok){location.href='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، عايز أطلب:\n'+d.lines.map(l=>l.qty+'x '+l.name+' ('+l.sum+' ج)').join('\n')+'\nالإجمالي: '+d.total+' ج\nرقم الطلب: '+d.id)}
+else{location.href='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، عايز أطلب:\n'+parts.join('\n')+'\n(الأسعار تتأكد من المطعم)')}
+}).catch(()=>{location.href='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، عايز أطلب:\n'+parts.join('\n')+'\n(الأسعار تتأكد من المطعم)')});
+}
 const POPULAR=["كفتة بلدي","محشي مشكل"];
 const MENU={
 "المشويات":[["كفتة بلدي","علبة نص كيلو مع عيش وسلطة",180],["فرخة مشوية كاملة","مع أرز وسلطة وعيش",220],["شيش طاووق","علبة مع أرز وطبق تومية",170],["ريش ضاني","ربع كيلو مع أرز",320]],
@@ -186,7 +207,7 @@ grid.appendChild(el)})}
 function upd(){const ks=Object.keys(cart);const bar=document.getElementById('cart');if(!ks.length){bar.classList.remove('show');document.body.classList.remove('has-cart');return}
 let total=0,parts=[];ks.forEach(k=>{total+=cart[k].p*cart[k].c;parts.push(cart[k].c+'x '+k)});
 document.getElementById('cartTxt').textContent=ks.length+' صنف — '+total+' ج';
-document.getElementById('cartGo').href='https://wa.me/201223352462?text='+encodeURIComponent('السلام عليكم، عايز أطلب:\n'+parts.join('\n')+'\nالإجمالي: '+total+' ج');
+const goBtn=document.getElementById('cartGo');goBtn.href='#';goBtn.onclick=function(e){e.preventDefault();placeOrder(parts)};
 bar.classList.add('show');document.body.classList.add('has-cart')}
 render('المشويات');
 // open-now badge: daily 09:00 -> 02:00
@@ -200,5 +221,6 @@ const hd=document.getElementById('hd'),tb=document.getElementById('topBtn');
 addEventListener('scroll',()=>{const y=scrollY>60;hd.classList.toggle('shrink',y);tb.classList.toggle('show',scrollY>500)},{passive:true});
 tb.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 </script>
+<footer class="demofoot">نموذج تجريبي، إعداد Remoon Esam — عايز موقع زي ده لشغلك؟ <a href="https://wa.me/201223352462">كلمنا واتساب: 01223352462</a></footer>
 </body>
 </html>
