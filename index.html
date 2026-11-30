@@ -89,7 +89,7 @@ body.has-cart .fab{bottom:88px}
 .top.show{display:flex}
 @media(max-width:640px){.hero h1{font-size:34px}}
 .demofoot{text-align:center;padding:18px 12px;font-size:14px;opacity:.85;border-top:1px solid rgba(128,128,128,.35);margin-top:24px}.demofoot a{color:inherit;font-weight:700}
-</style>
+@keyframes pgin{from{opacity:0}to{opacity:1}}body{animation:pgin .8s ease both}html{scroll-behavior:smooth}::selection{background:#e8b64c;color:#111}.rts{display:block;margin-top:8px;font-size:12.5px;letter-spacing:.3px;opacity:.9}.rts:before{content:"";display:block;width:54px;height:1px;margin:0 auto 10px;background:linear-gradient(90deg,transparent,#e8b64c,transparent)}@media(prefers-reduced-motion:reduce){body{animation:none}html{scroll-behavior:auto}}.demofoot{letter-spacing:.2px;line-height:2}.demofoot a{color:#e8b64c;text-decoration:none;border-bottom:1px solid #e8b64c}</style>
 </head>
 <body>
 <header id="hd">
@@ -223,7 +223,7 @@ const hd=document.getElementById('hd'),tb=document.getElementById('topBtn');
 addEventListener('scroll',()=>{const y=scrollY>60;hd.classList.toggle('shrink',y);tb.classList.toggle('show',scrollY>500)},{passive:true});
 tb.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 </script>
-<footer class="demofoot">نموذج تجريبي، إعداد Remoon Esam — عايز موقع زي ده لشغلك؟ <a href="https://wa.me/201223352462">كلمنا واتساب: 01223352462</a></footer>
+<footer class="demofoot">نموذج تجريبي، إعداد Remoon Esam — عايز موقع زي ده لشغلك؟ <a href="https://wa.me/201223352462">كلمنا واتساب: 01223352462</a><span class="rts">© جميع الحقوق محفوظة، النسخ غير مسموح</span></footer>
 </body>
 </html>
 
