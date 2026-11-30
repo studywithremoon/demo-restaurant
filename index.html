@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://studywithremoon.goatcounter.com; connect-src 'self' https://wspcdmreegxsmnjpjjbs.supabase.co https://studywithremoon.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مطعم الأصالة | أكل مصري أصيل</title>
@@ -177,6 +177,8 @@ const IMG={
 "قهوة تركي":"https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=200&q=60"};
 // server menu + orders: prices live on the server, the page never sets them
 const API='https://wspcdmreegxsmnjpjjbs.supabase.co/rest/v1',KEY='sb_publishable_e9ffyUrouvY9OHZZUNjhZw_X_ppZbTa';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let OID=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random());
 let WA='201223352462';
 const H={apikey:KEY,Authorization:'Bearer '+KEY};
 fetch(API+'/settings?site=eq.restaurant&select=key,value',{headers:H}).then(r=>r.json()).then(rs=>{rs.forEach(x=>{if(x.key=='wa'&&x.value)WA=x.value})}).catch(()=>{});
@@ -189,7 +191,7 @@ const cur=document.querySelector('.tab.on');render(cur?cur.textContent:Object.ke
 }).catch(()=>{});
 function placeOrder(parts){
 const items=Object.keys(cart).map(k=>({name:k,qty:cart[k].c}));
-fetch(API+'/rpc/place_order',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_site:'restaurant',p_items:items,p_meta:{}})})
+fetch(API+'/rpc/place_order',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_site:'restaurant',p_items:items,p_meta:{idem:OID}})})
 .then(r=>r.json()).then(d=>{
 if(d&&d.ok){location.href='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، عايز أطلب:\n'+d.lines.map(l=>l.qty+'x '+l.name+' ('+l.sum+' ج)').join('\n')+'\nالإجمالي: '+d.total+' ج\nرقم الطلب: '+d.id)}
 else{location.href='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، عايز أطلب:\n'+parts.join('\n')+'\n(الأسعار تتأكد من المطعم)')}
@@ -204,13 +206,13 @@ const MENU={
 const tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),cart={};
 Object.keys(MENU).forEach((k,i)=>{const b=document.createElement('button');b.className='tab'+(i?'':' on');b.textContent=k;b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');render(k)};tabs.appendChild(b)});
 function render(k){grid.innerHTML='';MENU[k].forEach(([n,d,p])=>{const el=document.createElement('div');el.className='dish'+(POPULAR.includes(n)?' pop':'');
-el.innerHTML='<img loading="lazy" src="'+IMG[n]+'" alt="'+n+'"><div class="inf"><h3>'+n+'</h3><p>'+(d||'')+'</p></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span class="price">'+p+' ج</span><button class="add" aria-label="أضف '+n+'">+</button></div>';
+el.innerHTML='<img loading="lazy" src="'+esc(IMG[n]||'')+'" alt="'+esc(n)+'"><div class="inf"><h3>'+esc(n)+'</h3><p>'+esc(d||'')+'</p></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span class="price">'+esc(p)+' ج</span><button class="add" aria-label="أضف '+esc(n)+'">+</button></div>';
 el.querySelector('.add').onclick=()=>{cart[n]=cart[n]||{p:0,c:0};cart[n].p=p;cart[n].c++;upd()};
 grid.appendChild(el)})}
 function upd(){const ks=Object.keys(cart);const bar=document.getElementById('cart');if(!ks.length){bar.classList.remove('show');document.body.classList.remove('has-cart');return}
 let total=0,parts=[];ks.forEach(k=>{total+=cart[k].p*cart[k].c;parts.push(cart[k].c+'x '+k)});
 document.getElementById('cartTxt').textContent=ks.length+' صنف — '+total+' ج';
-const goBtn=document.getElementById('cartGo');goBtn.href='#';goBtn.onclick=function(e){e.preventDefault();placeOrder(parts)};
+const goBtn=document.getElementById('cartGo');goBtn.href='#';goBtn.dataset.key=parts.join('|');OID=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random());goBtn.onclick=function(e){e.preventDefault();if(goBtn.dataset.busy)return;goBtn.dataset.busy='1';goBtn.style.opacity='.6';goBtn.textContent='جاري الإرسال…';placeOrder(parts)};
 bar.classList.add('show');document.body.classList.add('has-cart')}
 render('المشويات');
 // open-now badge: daily 09:00 -> 02:00
