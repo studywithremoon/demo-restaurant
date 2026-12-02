@@ -184,13 +184,13 @@ const IMG={
 "شاي بالنعناع":"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=200&q=60",
 "قهوة تركي":"https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=200&q=60"};
 // server menu + orders: prices live on the server, the page never sets them
-const API='https://wspcdmreegxsmnjpjjbs.supabase.co/rest/v1',KEY='sb_publishable_e9ffyUrouvY9OHZZUNjhZw_X_ppZbTa';
+const API='https://jwxgewsmiltfhysbtpvn.supabase.co/rest/v1',KEY='sb_publishable_VvYkTE4e2-zXEDTmPqI8GA_aUSysAxz';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let OID=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random());
 let WA='201223352462';
 const H={apikey:KEY,Authorization:'Bearer '+KEY};
-fetch(API+'/settings?site=eq.restaurant&select=key,value',{headers:H}).then(r=>r.json()).then(rs=>{rs.forEach(x=>{if(x.key=='wa'&&x.value)WA=x.value})}).catch(()=>{});
-fetch(API+'/menu_items?site=eq.restaurant&active=is.true&select=category,name,description,price,sort&order=sort',{headers:H}).then(r=>r.json()).then(rs=>{
+fetch(API+'/dm_settings?site=eq.restaurant&select=key,value',{headers:H}).then(r=>r.json()).then(rs=>{rs.forEach(x=>{if(x.key=='wa'&&x.value)WA=x.value})}).catch(()=>{});
+fetch(API+'/dm_menu_items?site=eq.restaurant&active=is.true&select=category,name,description,price,sort&order=sort',{headers:H}).then(r=>r.json()).then(rs=>{
 if(!Array.isArray(rs)||!rs.length)return;
 Object.keys(MENU).forEach(k=>delete MENU[k]);
 rs.forEach(x=>{(MENU[x.category]=MENU[x.category]||[]).push([x.name,x.description,x.price])});
@@ -199,7 +199,7 @@ const cur=document.querySelector('.tab.on');render(cur?cur.textContent:Object.ke
 }).catch(()=>{});
 function placeOrder(parts){
 const items=Object.keys(cart).map(k=>({name:k,qty:cart[k].c}));
-fetch(API+'/rpc/place_order',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_site:'restaurant',p_items:items,p_meta:{idem:OID}})})
+fetch(API+'/rpc/dm_place_order',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_site:'restaurant',p_items:items,p_meta:{idem:OID}})})
 .then(r=>r.json()).then(d=>{
 if(d&&d.ok){location.href='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، عايز أطلب:\n'+d.lines.map(l=>l.qty+'x '+l.name+' ('+l.sum+' ج)').join('\n')+'\nالإجمالي: '+d.total+' ج\nرقم الطلب: '+d.id)}
 else{location.href='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، عايز أطلب:\n'+parts.join('\n')+'\n(الأسعار تتأكد من المطعم)')}
